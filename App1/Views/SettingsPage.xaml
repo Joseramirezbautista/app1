@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="App1.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:App1"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    x:Name="RootPage"
+    Background="#F8FAFC">
+
+    <Page.Resources>
+        <!-- Plantilla para el selector de iconos -->
+        <DataTemplate x:Key="IconPickerTemplate">
+            <Border Width="50" Height="50" CornerRadius="8" Background="#F1F5F9" Margin="4" BorderBrush="#E2E8F0" BorderThickness="1">
+                <FontIcon Glyph="{Binding}" FontSize="24" Foreground="#00ADEF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="IconGroupHeaderTemplate">
+            <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="Bold" Foreground="#475569" Margin="0,10,0,4"/>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="NarrowState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="MainStack.Padding" Value="16,16,16,24" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="WideState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="900" />
+                    </VisualState.StateTriggers>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="MainStack" Padding="32,28,32,36" Spacing="24"
+                    MaxWidth="700" HorizontalAlignment="Left">
+
+            <!-- ══════════════════════════════════════════════════════════════
+                 PAGE HEADER
+            ══════════════════════════════════════════════════════════════ -->
+            <Grid ColumnSpacing="16" Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Width="54" Height="54" CornerRadius="16">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#00ADEF" Offset="0"/>
+                            <GradientStop Color="#0088CE" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <FontIcon Glyph="&#xE713;" FontSize="26" Foreground="#1E293B"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                    <TextBlock Text="Configuracion"
+                               FontSize="26" FontWeight="Bold" Foreground="#1E293B"/>
+                    <TextBlock Text="Personaliza tu punto de venta"
+                               FontSize="13" Foreground="#8899aa"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- SECCIÓN 1 — IDENTIDAD DEL NEGOCIO (Plegable) -->
+            <Expander x:Name="ExpIdentidad" 
+                      Expanding="ExpIdentidad_Expanding"
+                      IsExpanded="False"
+                      HorizontalAlignment="Stretch"
+                      CornerRadius="14"
+                      Background="#F5F5F5">
+                <Expander.Header>
+                    <Grid ColumnSpacing="14" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="40" Height="40" CornerRadius="12" Background="#E2E8F0">
+                            <FontIcon Glyph="&#xE70F;" FontSize="18" Foreground="#0078d4" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="Identidad del Negocio" FontSize="15" FontWeight="SemiBold" Foreground="#1E293B"/>
+                            <TextBlock Text="Nombre e Icono del establecimiento" FontSize="11" Foreground="#8899aa"/>
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+
+                <StackPanel Padding="20" Spacing="22">
+                    <Rectangle Height="1" Fill="#E2E8F0" Margin="-20,0,-20,10"/>
+
+                    <!-- Campo: Nombre -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="NOMBRE DEL NEGOCIO" FontSize="10" FontWeight="SemiBold" Foreground="#4a6080" CharacterSpacing="80"/>
+                        <TextBox x:Name="NombreBox" PlaceholderText="Ej: LavanTech" FontSize="15" Height="46" CornerRadius="10" Background="#E2E8F0" Foreground="#1E293B" BorderBrush="#1e3450" BorderThickness="1" TextChanged="NombreBox_TextChanged"/>
+                    </StackPanel>
+
+                    <!-- SECCIÓN: IDENTIDAD MODULAR -->
+                    
+                    <!-- 1. IDENTIDAD APP / SHELL -->
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="LOGO DE LA APLICACIÓN (BARRA LATERAL)" FontSize="10" FontWeight="SemiBold" Foreground="#4a6080" CharacterSpacing="80"/>
+                        <Grid ColumnSpacing="15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- Botón Glifo -->
+                            <Button Grid.Column="0" Width="50" Height="50" CornerRadius="12" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1">
+                                <Button.Flyout>
+                                    <Flyout Placement="BottomEdgeAlignedLeft">
+                                        <GridView ItemsSource="{Binding ElementName=RootPage, Path=IconosServicioLibreria}" Width="240" Height="200" SelectionMode="Single" SelectionChanged="SeleccionarIconoApp_Click" ItemTemplate="{StaticResource IconPickerTemplate}"/>
+                                    </Flyout>
+                                </Button.Flyout>
+                                <Grid>
+                                    <FontIcon Glyph="{x:Bind local:AppSettings.Instance.AppBrand.Glyph, Mode=OneWay}" FontSize="24" Foreground="#00ADEF" Visibility="{x:Bind local:AppSettings.Instance.AppBrand.IconVisibility, Mode=OneWay}"/>
+                                    <Image Source="{x:Bind local:AppSettings.Instance.AppBrand.ImageSource, Mode=OneWay}" Stretch="Uniform" Visibility="{x:Bind local:AppSettings.Instance.AppBrand.ImageVisibility, Mode=OneWay}"/>
+                                </Grid>
+                            </Button>
+
+                            <!-- Botón Subir Imagen -->
+                            <Button Grid.Column="1" Click="SubirLogoApp_Click" Width="50" Height="50" CornerRadius="12" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" ToolTipService.ToolTip="Subir imagen personalizada">
+                                <FontIcon Glyph="&#xEB9F;" FontSize="20" Foreground="#64748B"/>
+                            </Button>
+
+                            <TextBlock Grid.Column="2" Text="Logo para la barra lateral y encabezados generales." FontSize="11" Foreground="#64748B" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <Rectangle Height="1" Fill="#F1F5F9"/>
+
+                    <!-- 2. IDENTIDAD LOGIN -->
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="LOGO DE PANTALLA DE ACCESO (LOGIN)" FontSize="10" FontWeight="SemiBold" Foreground="#4a6080" CharacterSpacing="80"/>
+                        <Grid ColumnSpacing="15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- Botón Glifo -->
+                            <Button Grid.Column="0" Width="50" Height="50" CornerRadius="12" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1">
+                                <Button.Flyout>
+                                    <Flyout Placement="BottomEdgeAlignedLeft">
+                                        <GridView ItemsSource="{Binding ElementName=RootPage, Path=IconosServicioLibreria}" Width="240" Height="200" SelectionMode="Single" SelectionChanged="SeleccionarIconoLogin_Click" ItemTemplate="{StaticResource IconPickerTemplate}"/>
+                                    </Flyout>
+                                </Button.Flyout>
+                                <Grid>
+                                    <FontIcon Glyph="{x:Bind local:AppSettings.Instance.LoginBrand.Glyph, Mode=OneWay}" FontSize="24" Foreground="#00ADEF" Visibility="{x:Bind local:AppSettings.Instance.LoginBrand.IconVisibility, Mode=OneWay}"/>
+                                    <Image Source="{x:Bind local:AppSettings.Instance.LoginBrand.ImageSource, Mode=OneWay}" Stretch="Uniform" Visibility="{x:Bind local:AppSettings.Instance.LoginBrand.ImageVisibility, Mode=OneWay}"/>
+                                </Grid>
+                            </Button>
+
+                            <!-- Botón Subir Imagen -->
+                            <Button Grid.Column="1" Click="SubirLogoLogin_Click" Width="50" Height="50" CornerRadius="12" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" ToolTipService.ToolTip="Subir imagen personalizada">
+                                <FontIcon Glyph="&#xEB9F;" FontSize="20" Foreground="#64748B"/>
+                            </Button>
+
+                            <TextBlock Grid.Column="2" Text="Logo principal que aparece en la pantalla de bienvenida." FontSize="11" Foreground="#64748B" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <Rectangle Height="1" Fill="#F1F5F9"/>
+
+                    <!-- 3. IDENTIDAD DASHBOARD -->
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="LOGO DE PANEL PRINCIPAL (DASHBOARD)" FontSize="10" FontWeight="SemiBold" Foreground="#4a6080" CharacterSpacing="80"/>
+                        <Grid ColumnSpacing="15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- Botón Glifo -->
+                            <Button Grid.Column="0" Width="50" Height="50" CornerRadius="12" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1">
+                                <Button.Flyout>
+                                    <Flyout Placement="BottomEdgeAlignedLeft">
+                                        <GridView ItemsSource="{Binding ElementName=RootPage, Path=IconosServicioLibreria}" Width="240" Height="200" SelectionMode="Single" SelectionChanged="SeleccionarIconoDash_Click" ItemTemplate="{StaticResource IconPickerTemplate}"/>
+                                    </Flyout>
+                                </Button.Flyout>
+                                <Grid>
+                                    <FontIcon Glyph="{x:Bind local:AppSettings.Instance.DashBrand.Glyph, Mode=OneWay}" FontSize="24" Foreground="#00ADEF" Visibility="{x:Bind local:AppSettings.Instance.DashBrand.IconVisibility, Mode=OneWay}"/>
+                                    <Image Source="{x:Bind local:AppSettings.Instance.DashBrand.ImageSource, Mode=OneWay}" Stretch="Uniform" Visibility="{x:Bind local:AppSettings.Instance.DashBrand.ImageVisibility, Mode=OneWay}"/>
+                                </Grid>
+                            </Button>
+
+                            <!-- Botón Subir Imagen -->
+                            <Button Grid.Column="1" Click="SubirLogoDash_Click" Width="50" Height="50" CornerRadius="12" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" ToolTipService.ToolTip="Subir imagen personalizada">
+                                <FontIcon Glyph="&#xEB9F;" FontSize="20" Foreground="#64748B"/>
+                            </Button>
+
+                            <TextBlock Grid.Column="2" Text="Icono que acompaña al título del Dashboard." FontSize="11" Foreground="#64748B" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Botón Guardar -->
+                    <Button Click="GuardarIdentidad_Click" 
+                            HorizontalAlignment="Right" 
+                            Style="{StaticResource AccentButtonStyle}"
+                            Padding="24,8" CornerRadius="8"
+                            Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE74E;" FontSize="16"/>
+                            <TextBlock Text="Guardar Cambios de Identidad"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Expander>
+
+            <!-- SECCIÓN 2 — SERVICIOS Y PRECIOS (Plegable) -->
+            <Expander x:Name="ExpServicios"
+                      Expanding="ExpServicios_Expanding"
+                      IsExpanded="False"
+                      HorizontalAlignment="Stretch"
+                      CornerRadius="14"
+                      Background="#F5F5F5">
+                <Expander.Header>
+                    <!-- Header -->
+                    <Grid ColumnSpacing="14" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="40" Height="40" CornerRadius="12"
+                                Background="#E2E8F0">
+                            <FontIcon Glyph="&#xE8EC;" FontSize="18" Foreground="#ca5010"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="Servicios y Precios"
+                                       FontSize="15" FontWeight="SemiBold" Foreground="#1E293B"/>
+                            <TextBlock Text="Administracion de catalogo y tarifas"
+                                       FontSize="11" Foreground="#8899aa"/>
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+
+                <StackPanel Padding="0,8" Spacing="20">
+                    <Rectangle Height="1" Fill="#1e3450"/>
+
+                    <!-- Encabezado de tabla -->
+                    <Border Background="#E2E8F0" CornerRadius="10"
+                            BorderBrush="#1e3450" BorderThickness="1"
+                            Padding="12,10">
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="82"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="90"/>
+                                <ColumnDefinition Width="32"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="1"
+                                       Text="NOMBRE DEL SERVICIO"
+                                       FontSize="10" FontWeight="SemiBold"
+                                       Foreground="#4a6080" CharacterSpacing="80"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="2"
+                                       Text="UNIDAD DE COBRO"
+                                       FontSize="10" FontWeight="SemiBold"
+                                       Foreground="#4a6080" CharacterSpacing="80"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="3"
+                                       Text="PRECIO $"
+                                       FontSize="10" FontWeight="SemiBold"
+                                       Foreground="#4a6080" CharacterSpacing="80"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Filas de servicios -->
+                    <Border CornerRadius="10" Background="#E2E8F0"
+                            BorderBrush="#1e3450" BorderThickness="1">
+                        <ListView x:Name="PreciosList"
+                                  SelectionMode="None"
+                                  IsItemClickEnabled="False">
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="Padding" Value="0"/>
+                                    <Setter Property="Margin" Value="0"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="local:ServicioPrecioVM">
+                                    <StackPanel>
+                                        <Grid Padding="12,10" ColumnSpacing="10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="82"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="130"/>
+                                                <ColumnDefinition Width="90"/>
+                                                <ColumnDefinition Width="32"/>
+                                            </Grid.ColumnDefinitions>
+ 
+                                            <!-- Gestión de Iconos/Imagen -->
+                                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                                <!-- Botón Librería (Flyout) -->
+                                                <Button Width="36" Height="36" Padding="0" CornerRadius="8"
+                                                        Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1"
+                                                        ToolTipService.ToolTip="Elegir de la librería">
+                                                    <Button.Flyout>
+                                                        <Flyout Placement="BottomEdgeAlignedLeft">
+                                                            <GridView ItemsSource="{Binding ElementName=RootPage, Path=IconosServicioLibreria}"
+                                                                      Width="240" Height="200"
+                                                                      SelectionMode="Single"
+                                                                      SelectionChanged="SeleccionarIconoLibreria_Click"
+                                                                      Tag="{x:Bind}"
+                                                                      ItemTemplate="{StaticResource IconPickerTemplate}"/>
+                                                        </Flyout>
+                                                    </Button.Flyout>
+                                                    <Grid>
+                                                        <FontIcon Glyph="{x:Bind IconoGlyph, Mode=OneWay}"
+                                                                  FontSize="18" Foreground="#00ADEF"
+                                                                  Visibility="{x:Bind IconoVisibility, Mode=OneWay}"/>
+                                                        <Image Source="{x:Bind ImagenSource, Mode=OneWay}"
+                                                               Stretch="Uniform"
+                                                               Visibility="{x:Bind ImagenVisibility, Mode=OneWay}"/>
+                                                    </Grid>
+                                                </Button>
+
+                                                <!-- Botón Subir Imagen Directo -->
+                                                <Button Click="SubirImagenDirecta_Click" Tag="{x:Bind}"
+                                                        Width="36" Height="36" Padding="0" CornerRadius="8"
+                                                        Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1"
+                                                        ToolTipService.ToolTip="Subir archivo PNG">
+                                                    <FontIcon Glyph="&#xEB9F;" FontSize="16" Foreground="#64748B"/>
+                                                </Button>
+                                            </StackPanel>
+
+                                            <!-- Nombre -->
+                                            <TextBox Grid.Column="1"
+                                                     Text="{x:Bind NombreTexto, Mode=TwoWay}"
+                                                     PlaceholderText="Nombre del servicio"
+                                                     Height="36" CornerRadius="8" FontSize="13"
+                                                     Background="#E2E8F0"
+                                                     Foreground="#1E293B"
+                                                     BorderBrush="#1e3450" BorderThickness="1"
+                                                     VerticalAlignment="Center"/>
+ 
+                                            <!-- Unidad -->
+                                            <ComboBox Grid.Column="2"
+                                                      IsEditable="True"
+                                                      Text="{x:Bind UnidadTexto, Mode=TwoWay}"
+                                                      PlaceholderText="ej: kg"
+                                                      Height="36" CornerRadius="8" FontSize="13"
+                                                      HorizontalAlignment="Stretch"
+                                                      VerticalAlignment="Center">
+                                                <ComboBoxItem Content="kg"/>
+                                                <ComboBoxItem Content="prenda"/>
+                                                <ComboBoxItem Content="par"/>
+                                                <ComboBoxItem Content="pieza"/>
+                                                <ComboBoxItem Content="metro"/>
+                                                <ComboBoxItem Content="servicio"/>
+                                            </ComboBox>
+ 
+                                            <!-- Precio -->
+                                            <TextBox Grid.Column="3"
+                                                      Text="{x:Bind PrecioTexto, Mode=TwoWay}"
+                                                      PlaceholderText="0.00"
+                                                      Height="36" CornerRadius="8"
+                                                      FontSize="13" FontWeight="SemiBold"
+                                                      TextAlignment="Right"
+                                                      Background="#E2E8F0"
+                                                      Foreground="#1E293B"
+                                                      BorderBrush="#1e3450" BorderThickness="1"
+                                                      VerticalAlignment="Center"/>
+ 
+                                            <!-- Eliminar -->
+                                            <Button Grid.Column="4"
+                                                    Tag="{x:Bind}"
+                                                    Click="EliminarServicio_Click"
+                                                    Width="30" Height="30" Padding="0"
+                                                    CornerRadius="8"
+                                                    Background="Transparent"
+                                                    VerticalAlignment="Center"
+                                                    ToolTipService.ToolTip="Eliminar servicio">
+                                                <FontIcon Glyph="&#xE74D;" FontSize="11"
+                                                          Foreground="#664455"/>
+                                            </Button>
+                                        </Grid>
+                                        <!-- Separador entre filas -->
+                                        <Rectangle Height="1" Fill="#1a2838"
+                                                   Margin="52,0,12,0"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Border>
+
+                    <!-- Boton agregar servicio -->
+                    <Button Click="AgregarServicio_Click"
+                            Height="40" CornerRadius="10"
+                            HorizontalAlignment="Left"
+                            Background="#E2E8F0"
+                            BorderBrush="#1e3450" BorderThickness="1"
+                            Padding="16,0">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <FontIcon Glyph="&#xE710;" FontSize="13" Foreground="#0078d4"/>
+                            <TextBlock Text="Agregar nuevo servicio"
+                                       FontSize="13" Foreground="#0078d4"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                </StackPanel>
+            </Expander>
+
+            <!-- SECCIÓN 3 — MENSAJES DE WHATSAPP (Plegable) -->
+            <Expander x:Name="ExpMensajes"
+                      IsExpanded="False"
+                      HorizontalAlignment="Stretch"
+                      CornerRadius="14"
+                      Background="#F5F5F5">
+                <Expander.Header>
+                    <Grid ColumnSpacing="14" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="40" Height="40" CornerRadius="12" Background="#E2E8F0">
+                            <FontIcon Glyph="&#xE8BD;" FontSize="18" Foreground="#25D366" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="Mensajes de WhatsApp" FontSize="15" FontWeight="SemiBold" Foreground="#1E293B"/>
+                            <TextBlock Text="Personaliza tus recibos y avisos digitales" FontSize="11" Foreground="#8899aa"/>
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+
+                <StackPanel Padding="20" Spacing="24">
+                    <Rectangle Height="1" Fill="#E2E8F0" Margin="-20,0,-20,10"/>
+
+                    <TextBlock Text="Usa {{FOLIO}}, {{CLIENTE}}, {{TOTAL}}, {{ABONO}}, {{SALDO}} y {{ENTREGA}} como etiquetas dinámicas." 
+                               FontSize="12" Foreground="#64748B" FontStyle="Italic" Margin="0,0,0,10"/>
+
+                    <!-- Mensaje Nueva Orden -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="MENSAJE DE NUEVA ORDEN (RECIBO)" FontSize="10" FontWeight="SemiBold" Foreground="#4a6080" CharacterSpacing="80"/>
+                        <TextBox x:Name="MsgNuevaOrdenBox" 
+                                 Text="{x:Bind local:AppSettings.Instance.MsgNuevaOrden, Mode=TwoWay}"
+                                 PlaceholderText="Escribe el mensaje de bienvenida..." 
+                                 AcceptsReturn="True" Height="120" CornerRadius="10" 
+                                 Background="#E2E8F0" Foreground="#1E293B" BorderBrush="#1e3450" BorderThickness="1"/>
+                    </StackPanel>
+
+                    <!-- Mensaje Orden Lista -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="MENSAJE DE ORDEN LISTA (RECOLECCIÓN)" FontSize="10" FontWeight="SemiBold" Foreground="#4a6080" CharacterSpacing="80"/>
+                        <TextBox x:Name="MsgOrdenListaBox" 
+                                 Text="{x:Bind local:AppSettings.Instance.MsgOrdenLista, Mode=TwoWay}"
+                                 PlaceholderText="Escribe el aviso de recolección..." 
+                                 AcceptsReturn="True" Height="120" CornerRadius="10" 
+                                 Background="#E2E8F0" Foreground="#1E293B" BorderBrush="#1e3450" BorderThickness="1"/>
+                    </StackPanel>
+                </StackPanel>
+            </Expander>
+
+            <!-- SECCIÓN 4 — DISEÑO DE TICKET IMPRESO (Plegable) -->
+            <Expander x:Name="ExpTicket"
+                      IsExpanded="False"
+                      HorizontalAlignment="Stretch"
+                      CornerRadius="14"
+                      Background="#F5F5F5">
+                <Expander.Header>
+                    <Grid ColumnSpacing="14" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="40" Height="40" CornerRadius="12" Background="#E2E8F0">
+                            <FontIcon Glyph="&#xE749;" FontSize="18" Foreground="#00ADEF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="Diseño de Ticket Impreso" FontSize="15" FontWeight="SemiBold" Foreground="#1E293B"/>
+                            <TextBlock Text="Personaliza el encabezado y pie de página físico" FontSize="11" Foreground="#8899aa"/>
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+
+                <StackPanel Padding="20" Spacing="24">
+                    <Rectangle Height="1" Fill="#E2E8F0" Margin="-20,0,-20,10"/>
+
+                    <!-- Encabezado Ticket -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="ENCABEZADO (TÍTULO PRINCIPAL)" FontSize="10" FontWeight="SemiBold" Foreground="#4a6080" CharacterSpacing="80"/>
+                        <TextBox x:Name="TicketHeaderBox" 
+                                 Text="{x:Bind local:AppSettings.Instance.TicketHeader, Mode=TwoWay}"
+                                 PlaceholderText="Ej: NOMBRE DE TU LAVANDERÍA" 
+                                 FontSize="16" FontWeight="Bold" Height="46" CornerRadius="10" 
+                                 Background="#E2E8F0" Foreground="#1E293B" BorderBrush="#1e3450" BorderThickness="1"/>
+                    </StackPanel>
+
+                    <!-- Sub-Encabezado Ticket -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="SUB-ENCABEZADO (DIRECCIÓN / TELÉFONO)" FontSize="10" FontWeight="SemiBold" Foreground="#4a6080" CharacterSpacing="80"/>
+                        <TextBox x:Name="TicketSubHeaderBox" 
+                                 Text="{x:Bind local:AppSettings.Instance.TicketSubHeader, Mode=TwoWay}"
+                                 PlaceholderText="Ej: Calle Principal #123, Tel: 55... " 
+                                 AcceptsReturn="True" Height="80" CornerRadius="10" 
+                                 Background="#E2E8F0" Foreground="#1E293B" BorderBrush="#1e3450" BorderThickness="1"/>
+                    </StackPanel>
+
+                    <!-- Pie de Página Ticket -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="PIE DE PÁGINA (GRACIAS / AVISOS)" FontSize="10" FontWeight="SemiBold" Foreground="#4a6080" CharacterSpacing="80"/>
+                        <TextBox x:Name="TicketFooterBox" 
+                                 Text="{x:Bind local:AppSettings.Instance.TicketFooter, Mode=TwoWay}"
+                                 PlaceholderText="Ej: ¡Gracias por su preferencia!..." 
+                                 AcceptsReturn="True" Height="100" CornerRadius="10" 
+                                 Background="#E2E8F0" Foreground="#1E293B" BorderBrush="#1e3450" BorderThickness="1"/>
+                    </StackPanel>
+                </StackPanel>
+            </Expander>
+
+            <!-- ══════════════════════════════════════════════════════════════
+                 BARRA DE GUARDADO
+            ══════════════════════════════════════════════════════════════ -->
+            <Border CornerRadius="12" Padding="22,16"
+                    BorderBrush="#1e3450" BorderThickness="1">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#0d2744" Offset="0"/>
+                        <GradientStop Color="#0a1e36" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="3">
+                        <TextBlock Text="Guardar configuración"
+                                   FontSize="14" FontWeight="SemiBold" Foreground="White"/>
+                        <TextBlock x:Name="FeedbackText"
+                                   Text=""
+                                   FontSize="12" Foreground="#498205"
+                                   Visibility="Collapsed"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="1"
+                            x:Name="GuardarBtn"
+                            Click="Guardar_Click"
+                            Height="42" Padding="22,0"
+                            FontSize="14" FontWeight="SemiBold"
+                            CornerRadius="10"
+                            Background="White"
+                            Foreground="#0d2744">
+                        <StackPanel Orientation="Horizontal" Spacing="9">
+                            <FontIcon Glyph="&#xE74E;" FontSize="14" Foreground="#0d2744"/>
+                            <TextBlock Text="Guardar cambios" Foreground="#0d2744"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+    </Grid>
+</Page>

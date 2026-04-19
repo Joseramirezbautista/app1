@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="App1.OrdenesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:App1"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="#FFFFFF">
+
+    <Grid x:Name="RootGrid" Padding="28,24">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="NarrowState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="BusquedaCol.Width" Value="*" />
+                        <Setter Target="FilterPanel.Visibility" Value="Collapsed" />
+                        <Setter Target="QuickActionPanel.Visibility" Value="Collapsed" />
+                        <Setter Target="NarrowToolbar.Visibility" Value="Visible" />
+                        <Setter Target="BusquedaBox.Width" Value="600" />
+                        <Setter Target="BusquedaBoxBorder.HorizontalAlignment" Value="Stretch" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="WideState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="2000" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="NarrowToolbar.Visibility" Value="Collapsed" />
+                        <Setter Target="FilterPanel.Visibility" Value="Visible" />
+                        <Setter Target="QuickActionPanel.Visibility" Value="Visible" />
+                        <Setter Target="BusquedaBoxBorder.HorizontalAlignment" Value="Left" />
+                        <Setter Target="BusquedaBox.Width" Value="300" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header y Busqueda -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition x:Name="BusquedaCol" Width="300"/>
+            </Grid.ColumnDefinitions>
+            
+            <TextBlock Grid.Column="0" Text="Ordenes"
+                       FontSize="26" FontWeight="Bold" Foreground="#1E293B"
+                       VerticalAlignment="Center" Margin="0,0,20,0"/>
+
+            <!-- Cuadro de Busqueda -->
+            <Border x:Name="BusquedaBoxBorder" Grid.Column="1" CornerRadius="10" Background="#F5F5F5"
+                    BorderBrush="#E2E8F0" BorderThickness="1" Height="40"
+                    HorizontalAlignment="Left">
+                <Grid ColumnSpacing="8" Margin="12,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE721;" FontSize="14" Foreground="#64748B" VerticalAlignment="Center"/>
+                    <TextBox x:Name="BusquedaBox" Grid.Column="1"
+                             PlaceholderText="Nombre, teléfono o # ticket..." Width="280"
+                             FontSize="13" Background="Transparent" BorderThickness="0"
+                             VerticalAlignment="Center" TextChanged="BusquedaBox_TextChanged"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Filtros y Herramientas -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- FILTROS PLEGABLES (NARROW) -->
+            <StackPanel x:Name="NarrowToolbar" Grid.Column="0" Orientation="Horizontal" Spacing="12" Visibility="Collapsed">
+                <DropDownButton Content="Filtrar por Estado" CornerRadius="8" Padding="16,6">
+                    <DropDownButton.Flyout>
+                        <MenuFlyout>
+                            <MenuFlyoutItem Text="Todas" Tag="" Click="Filter_Click"/>
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem Text="Recibido" Tag="Recibido" Click="Filter_Click"/>
+                            <MenuFlyoutItem Text="En Proceso" Tag="EnProceso" Click="Filter_Click"/>
+                            <MenuFlyoutItem Text="Listo" Tag="Listo" Click="Filter_Click"/>
+                            <MenuFlyoutItem Text="Entregado" Tag="Entregado" Click="Filter_Click"/>
+                            <MenuFlyoutItem Text="Canceladas" Tag="Cancelado" Click="Filter_Click"/>
+                        </MenuFlyout>
+                    </DropDownButton.Flyout>
+                </DropDownButton>
+
+                <DropDownButton Content="Acciones Rápidas" CornerRadius="8" Padding="16,6">
+                    <DropDownButton.Flyout>
+                        <Flyout>
+                            <StackPanel Spacing="12" MinWidth="200">
+                                <TextBlock Text="Accesos Rápidos" FontWeight="Bold" FontSize="12" Foreground="#64748B"/>
+                                <MenuFlyoutItem Text="Activas" Tag="Activas" Click="QuickFilter_Click">
+                                    <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE781;" Foreground="#FF8C00"/></MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem Text="Para Hoy" Tag="EntregaHoy" Click="QuickFilter_Click">
+                                    <MenuFlyoutItem.Icon><FontIcon Glyph="&#xEBD2;" Foreground="#16A34A"/></MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem Text="Nuevas Hoy" Tag="CreadasHoy" Click="QuickFilter_Click">
+                                    <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE710;" Foreground="#00ADEF"/></MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutSeparator />
+                                <TextBlock Text="Busqueda por Fecha" FontWeight="Bold" FontSize="12" Foreground="#64748B" Margin="0,4"/>
+                                <CalendarDatePicker x:Name="FiltroCalendarioNarrow" 
+                                                   PlaceholderText="Seleccionar día"
+                                                   Width="180" CornerRadius="8"
+                                                   DateChanged="FiltroCalendario_DateChanged"/>
+                                <Button Content="Limpiar Filtros" Click="LimpiarFiltros_Click" 
+                                        HorizontalAlignment="Stretch" Margin="0,8,0,0" CornerRadius="8"/>
+                            </StackPanel>
+                        </Flyout>
+                    </DropDownButton.Flyout>
+                </DropDownButton>
+            </StackPanel>
+
+            <!-- Filtros de ESTADO (Clásicos - WIDE) -->
+            <StackPanel x:Name="FilterPanel" Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="BtnTodas"     Content="Todas"      Tag=""          Click="Filter_Click"
+                       CornerRadius="20" Padding="14,6" Background="#00ADEF" Foreground="White"/>
+                <Button x:Name="BtnRecibido"  Content="Recibido"   Tag="Recibido"  Click="Filter_Click"
+                       CornerRadius="20" Padding="14,6" Background="#F1F5F9" Foreground="#1E293B"/>
+                <Button x:Name="BtnEnProceso" Content="En Proceso" Tag="EnProceso" Click="Filter_Click"
+                       CornerRadius="20" Padding="14,6" Background="#F1F5F9" Foreground="#1E293B"/>
+                <Button x:Name="BtnListo"     Content="Listo"      Tag="Listo"     Click="Filter_Click"
+                       CornerRadius="20" Padding="14,6" Background="#F1F5F9" Foreground="#1E293B"/>
+                <Button x:Name="BtnEntregado" Content="Entregado"  Tag="Entregado" Click="Filter_Click"
+                       CornerRadius="20" Padding="14,6" Background="#F1F5F9" Foreground="#1E293B"/>
+                <Button x:Name="BtnCancelado" Content="Canceladas" Tag="Cancelado" Click="Filter_Click"
+                       CornerRadius="20" Padding="14,6" Background="#F1F5F9" Foreground="#1E293B"/>
+            </StackPanel>
+
+            <!-- Filtros de TIPO (Nuevos - WIDE) -->
+            <StackPanel x:Name="QuickActionPanel" Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="20,0,0,0">
+                <Rectangle Width="1" Fill="#E2E8F0" Margin="0,5,8,5"/>
+                
+                <Button x:Name="BtnActivas" Tag="Activas" Click="QuickFilter_Click"
+                        ToolTipService.ToolTip="Mostrar solo órdenes en taller"
+                        CornerRadius="8" Padding="12,6" Background="Transparent" BorderThickness="1" BorderBrush="#E2E8F0">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE781;" FontSize="14" Foreground="#FF8C00"/>
+                        <TextBlock Text="Activas" FontSize="13"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="BtnHoy" Tag="EntregaHoy" Click="QuickFilter_Click"
+                        ToolTipService.ToolTip="Para entregar hoy"
+                        CornerRadius="8" Padding="12,6" Background="Transparent" BorderThickness="1" BorderBrush="#E2E8F0">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xEBD2;" FontSize="14" Foreground="#16A34A"/>
+                        <TextBlock Text="Para Hoy" FontSize="13"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="BtnCreadas" Tag="CreadasHoy" Click="QuickFilter_Click"
+                        ToolTipService.ToolTip="Creadas hoy"
+                        CornerRadius="8" Padding="12,6" Background="Transparent" BorderThickness="1" BorderBrush="#E2E8F0">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE710;" FontSize="14" Foreground="#00ADEF"/>
+                        <TextBlock Text="Nuevas Hoy" FontSize="13"/>
+                    </StackPanel>
+                </Button>
+
+                <CalendarDatePicker x:Name="FiltroCalendario" 
+                                    Header="" PlaceholderText="Buscar por Fecha"
+                                    Width="180" CornerRadius="8" Margin="8,0,0,0"
+                                    DateChanged="FiltroCalendario_DateChanged"/>
+
+                <Button x:Name="BtnLimpiar" Click="LimpiarFiltros_Click"
+                        ToolTipService.ToolTip="Quitar todos los filtros"
+                        CornerRadius="8" Width="40" Padding="0" Background="#F1F5F9">
+                    <FontIcon Glyph="&#xE711;" FontSize="14" Foreground="#64748B"/>
+                </Button>
+            </StackPanel>
+
+            <!-- Herramientas -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="BtnExportar" Click="ExportarExcel_Click" 
+                       CornerRadius="20" Padding="16,7" Background="#16A34A" Foreground="White"
+                       ToolTipService.ToolTip="Exportar lista actual a Excel">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE909;" FontSize="14"/>
+                        <TextBlock Text="Excel" FontWeight="Bold"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Lista de ordenes -->
+        <Border Grid.Row="2" CornerRadius="14" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Encabezados de Columna -->
+                <Border Grid.Row="0" Background="#F8FAFC" CornerRadius="12,12,0,0" Padding="20,14" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1">
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"/>
+                            <ColumnDefinition Width="130"/>
+                            <ColumnDefinition Width="85"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="70"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="50"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="ORDEN" FontSize="10" FontWeight="SemiBold" Foreground="#64748B" CharacterSpacing="50"/>
+                        <TextBlock Grid.Column="1" Text="CLIENTE" FontSize="10" FontWeight="SemiBold" Foreground="#64748B" CharacterSpacing="50"/>
+                        <TextBlock Grid.Column="2" Text="DOMICILIO" FontSize="10" FontWeight="SemiBold" Foreground="#64748B" CharacterSpacing="50" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="3" Text="SERVICIOS" FontSize="10" FontWeight="SemiBold" Foreground="#64748B" CharacterSpacing="50"/>
+                        <TextBlock Grid.Column="4" Text="INGRESO" FontSize="10" FontWeight="SemiBold" Foreground="#64748B" CharacterSpacing="50" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="5" Text="ENTREGA APROX" FontSize="10" FontWeight="SemiBold" Foreground="#64748B" CharacterSpacing="50" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="6" Text="TOTAL" FontSize="10" FontWeight="SemiBold" Foreground="#64748B" CharacterSpacing="50" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="7" Text="ESTADO" FontSize="10" FontWeight="SemiBold" Foreground="#64748B" CharacterSpacing="50" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="8" Text="ACCIONES" FontSize="10" FontWeight="SemiBold" Foreground="#64748B" CharacterSpacing="50" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="9" Text="WS" FontSize="10" FontWeight="SemiBold" Foreground="#64748B" CharacterSpacing="50" HorizontalAlignment="Center"/>
+                    </Grid>
+                </Border>
+
+                <ListView Grid.Row="1" x:Name="OrdenesList" SelectionMode="Single" 
+                          IsItemClickEnabled="True" ItemClick="OrdenesList_ItemClick">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Margin" Value="0"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:Orden">
+                            <StackPanel>
+                                <Grid Padding="20,16" ColumnSpacing="14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="50"/>
+                                        <ColumnDefinition Width="130"/>
+                                        <ColumnDefinition Width="85"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="70"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="50"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- # Orden -->
+                                    <TextBlock Grid.Column="0"
+                                              Text="{x:Bind IdDisplay}"
+                                              FontSize="14" FontWeight="Bold" Foreground="#00ADEF"
+                                              VerticalAlignment="Center"/>
+
+                                    <!-- Cliente -->
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind NombreCliente}"
+                                                 FontSize="14" FontWeight="SemiBold" Foreground="#1E293B" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{x:Bind Telefono}"
+                                                 FontSize="12" Foreground="#64748B" Margin="0,2,0,0"/>
+                                    </StackPanel>
+
+                                    <!-- Columna Domicilio (Badge) -->
+                                    <Border Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                            Background="{x:Bind DomicilioBrush, Mode=OneWay}" 
+                                            CornerRadius="12" Padding="12,4">
+                                        <TextBlock Text="{x:Bind DomicilioDisplay, Mode=OneWay}" 
+                                                  FontSize="10" FontWeight="Bold" Foreground="White"/>
+                                    </Border>
+
+                                    <!-- Servicios -->
+                                    <TextBlock Grid.Column="3"
+                                              Text="{x:Bind ResumenItems}"
+                                              FontSize="13" Foreground="#475569"
+                                              VerticalAlignment="Center"
+                                              TextTrimming="CharacterEllipsis"/>
+                                              
+                                    <!-- Ingreso -->
+                                    <StackPanel Grid.Column="4" VerticalAlignment="Center" HorizontalAlignment="Center" ToolTipService.ToolTip="Fecha de Ingreso">
+                                        <FontIcon Glyph="&#xE783;" FontSize="11" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                                        <TextBlock Text="{x:Bind FechaDisplay}" FontSize="12" Foreground="#475569" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+
+                                    <!-- Entrega Aprox -->
+                                    <StackPanel Grid.Column="5" VerticalAlignment="Center" HorizontalAlignment="Center" ToolTipService.ToolTip="Fecha Programada de Entrega">
+                                        <FontIcon Glyph="&#xE91C;" FontSize="12" Foreground="#16A34A" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                                        <TextBlock Text="{x:Bind FechaEntregaDisplay}" FontSize="12" FontWeight="SemiBold" Foreground="#16A34A" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+
+                                    <!-- Total -->
+                                    <TextBlock Grid.Column="6"
+                                              Text="{x:Bind TotalDisplay}"
+                                              FontSize="14" FontWeight="Bold" Foreground="#1E293B"
+                                              VerticalAlignment="Center" HorizontalAlignment="Right"/>
+
+                                    <!-- Estado (badge) -->
+                                    <Border Grid.Column="7" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                            Background="{x:Bind EstadoBrush, Mode=OneWay}"
+                                            CornerRadius="12" Padding="12,4">
+                                        <TextBlock Text="{x:Bind EstadoDisplay, Mode=OneWay}"
+                                                  FontSize="12" FontWeight="Bold" Foreground="White"/>
+                                    </Border>
+
+                                    <!-- Acciones -->
+                                    <Button Grid.Column="8" 
+                                            Content="AVANZAR" 
+                                            FontSize="11" FontWeight="Bold"
+                                            Background="#16A34A" Foreground="White"
+                                            CornerRadius="6" Height="32" Width="85"
+                                            HorizontalAlignment="Center"
+                                            IsEnabled="{x:Bind PuedeAvanzar, Mode=OneWay}"
+                                            Tag="{Binding}"
+                                            Click="AvanzarEstado_Click"/>
+
+                                    <Button Grid.Column="9" 
+                                            Click="WhatsApp_Click"
+                                            Background="Transparent" BorderThickness="0"
+                                            HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            Visibility="{x:Bind IsListo, Mode=OneWay}"
+                                            ToolTipService.ToolTip="Enviar Notificación WhatsApp">
+                                        <FontIcon Glyph="&#xE789;" FontSize="20" Foreground="#25D366"/>
+                                    </Button>
+                                </Grid>
+                                <!-- Separador limpio -->
+                                <Rectangle Height="1" Fill="#F1F5F9" Margin="20,0"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
+

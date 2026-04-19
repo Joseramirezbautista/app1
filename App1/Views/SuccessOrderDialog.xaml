@@ -1,0 +1,102 @@
+<ContentDialog
+    x:Class="App1.Views.SuccessOrderDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:App1"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="Orden Registrada"
+    PrimaryButtonText="Cerrar"
+    DefaultButton="Primary"
+    CornerRadius="16">
+
+    <Grid Width="400" Padding="0,10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Icon/Header -->
+            <RowDefinition Height="Auto"/> <!-- Info -->
+            <RowDefinition Height="Auto"/> <!-- Items -->
+            <RowDefinition Height="Auto"/> <!-- Financials -->
+            <RowDefinition Height="Auto"/> <!-- Delivery -->
+            <RowDefinition Height="Auto"/> <!-- Actions -->
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Spacing="8" Margin="0,0,0,20">
+            <Border Width="64" Height="64" CornerRadius="32" Background="#DCFCE7">
+                <FontIcon Glyph="&#xE73E;" FontSize="32" Foreground="#16A34A"/>
+            </Border>
+            <TextBlock x:Name="FolioText" Text="#14" FontSize="24" FontWeight="Black" HorizontalAlignment="Center" Foreground="#1E293B"/>
+            <TextBlock Text="¡Orden creada exitosamente!" FontSize="14" Foreground="#64748B" HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Info Cliente -->
+        <Border Grid.Row="1" Background="#F8FAFC" CornerRadius="12" Padding="16" Margin="0,0,0,16">
+            <StackPanel Spacing="4">
+                <TextBlock Text="CLIENTE" FontSize="10" FontWeight="Bold" Foreground="#64748B" CharacterSpacing="50"/>
+                <TextBlock x:Name="ClienteNombreText" Text="Jose Bautista" FontSize="16" FontWeight="SemiBold" Foreground="#1E293B"/>
+                <TextBlock x:Name="ClienteTelefonoText" Text="55 1234 5678" FontSize="13" Foreground="#64748B"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Detalle de Servicios -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,16">
+            <TextBlock Text="DETALLE DE SERVICIOS" FontSize="10" FontWeight="Bold" Foreground="#64748B" CharacterSpacing="50" Margin="0,0,0,8"/>
+            <Border BorderBrush="#E2E8F0" BorderThickness="0,1,0,1" Padding="0,8">
+                <ItemsControl x:Name="ItemsDetailsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding ResumenBreve}" FontSize="13" Foreground="#1E293B"/>
+                                <TextBlock Grid.Column="1" Text="{Binding SubtotalDisplay}" FontSize="13" FontWeight="SemiBold" Foreground="#1E293B"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+        </StackPanel>
+
+        <!-- Financiero -->
+        <Grid Grid.Row="3" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="TOTAL" FontSize="10" FontWeight="Bold" Foreground="#64748B" CharacterSpacing="50"/>
+                <TextBlock x:Name="TotalText" Text="$275.00" FontSize="18" FontWeight="Bold" Foreground="#1E293B"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                <TextBlock Text="SALDO PENDIENTE" FontSize="10" FontWeight="Bold" Foreground="#64748B" CharacterSpacing="50" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="SaldoText" Text="$225.00" FontSize="18" FontWeight="Bold" Foreground="#DC2626" HorizontalAlignment="Right"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Entrega -->
+        <Border Grid.Row="4" Background="#EFF6FF" CornerRadius="10" Padding="12" Margin="0,0,0,24">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <FontIcon Glyph="&#xE787;" FontSize="20" Foreground="#2563EB" VerticalAlignment="Center"/>
+                <StackPanel>
+                    <TextBlock Text="FECHA DE ENTREGA ESTIMADA" FontSize="9" FontWeight="Bold" Foreground="#2563EB" CharacterSpacing="50"/>
+                    <TextBlock x:Name="FechaEntregaText" Text="18 de Abril, 12:00 PM" FontSize="14" FontWeight="SemiBold" Foreground="#1E3A8A"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- WhatsApp Action -->
+        <Button Grid.Row="5" HorizontalAlignment="Stretch" Height="48" Background="#25D366" BorderThickness="0" CornerRadius="12" Click="EnviarWhatsApp_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <FontIcon Glyph="&#xE779;" FontSize="20" Foreground="White"/> <!-- En WinUI FontIcon puede no tener el logo de WA, se usará un icono de mensaje/link -->
+                <TextBlock Text="Enviar Ticket por WhatsApp" Foreground="White" FontWeight="Bold"/>
+            </StackPanel>
+            <Button.Resources>
+                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#22C55E"/>
+                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#16A34A"/>
+            </Button.Resources>
+        </Button>
+    </Grid>
+</ContentDialog>

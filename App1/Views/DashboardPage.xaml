@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="App1.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:App1"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="#F8FAFC">
+
+    <Page.Resources>
+        <!-- Product Template -->
+        <DataTemplate x:Key="ProductoSearchTemplate" x:DataType="local:Producto">
+            <Grid Padding="18,14" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="38"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="130"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Width="32" Height="32" CornerRadius="8" Background="#E2E8F0">
+                    <FontIcon Glyph="&#xE719;" FontSize="14" Foreground="#0078d4"/>
+                </Border>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{x:Bind Nombre}" FontSize="13" FontWeight="SemiBold" Foreground="#1E293B"/>
+                    <TextBlock Text="{x:Bind CodigoBarraDisplay}" FontSize="11" Foreground="#475569" FontFamily="Consolas"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <TextBlock Text="Stock:" FontSize="12" Foreground="#8899aa"/>
+                    <TextBlock Text="{x:Bind ExistenciaDisplay}" FontSize="14" FontWeight="Bold" Foreground="#1E293B"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="3" Text="{x:Bind CostoDisplay}" FontSize="14" FontWeight="SemiBold" Foreground="#1E293B" VerticalAlignment="Center"/>
+            </Grid>
+        </DataTemplate>
+
+        <!-- Order Template -->
+        <DataTemplate x:Key="OrdenSearchTemplate" x:DataType="local:Orden">
+            <Grid Padding="18,14" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="38"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="96"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Width="32" Height="32" CornerRadius="8" Background="#E2E8F0">
+                    <FontIcon Glyph="&#xE8A9;" FontSize="14" Foreground="#ca5010"/>
+                </Border>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{x:Bind IdDisplay}" FontSize="13" FontWeight="Bold" Foreground="#ca5010"/>
+                        <TextBlock Text="{x:Bind NombreCliente}" FontSize="13" FontWeight="SemiBold" Foreground="#1E293B"/>
+                    </StackPanel>
+                    <TextBlock Text="{x:Bind ResumenItems}" FontSize="11" Foreground="#475569" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="2" Text="{x:Bind TotalDisplay}" FontSize="14" FontWeight="SemiBold" Foreground="#1E293B" VerticalAlignment="Center"/>
+
+                <Border Grid.Column="3" Background="{x:Bind EstadoBrush}" CornerRadius="12" Padding="10,4" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="{x:Bind EstadoDisplay}" FontSize="11" Foreground="#1E293B"/>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <!-- Client Template -->
+        <DataTemplate x:Key="ClienteSearchTemplate" x:DataType="local:ClienteVM">
+            <Grid Padding="18,14" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="38"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Width="32" Height="32" CornerRadius="16">
+                    <Border.Background>
+                        <SolidColorBrush Color="{x:Bind AvatarColor}"/>
+                    </Border.Background>
+                    <TextBlock Text="{x:Bind Inicial}" FontSize="14" FontWeight="Bold" Foreground="#1E293B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{x:Bind Nombre}" FontSize="13" FontWeight="SemiBold" Foreground="#1E293B"/>
+                    <TextBlock Text="{x:Bind TelefonoDisplay}" FontSize="11" Foreground="#475569"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <TextBlock Text="Activas" FontSize="10" Foreground="#475569"/>
+                    <TextBlock Text="{x:Bind OrdenesActivas}" FontSize="14" FontWeight="Bold" Foreground="#1E293B"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <TextBlock Text="Total Gastado" FontSize="10" Foreground="#475569" HorizontalAlignment="Right"/>
+                    <TextBlock Text="{x:Bind TotalDisplay}" FontSize="14" FontWeight="SemiBold" Foreground="#1E293B" HorizontalAlignment="Right"/>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
+        <local:UniversalSearchSelector x:Key="MySearchSelector"
+            ProductoTemplate="{StaticResource ProductoSearchTemplate}"
+            OrdenTemplate="{StaticResource OrdenSearchTemplate}"
+            ClienteTemplate="{StaticResource ClienteSearchTemplate}" />
+    </Page.Resources>
+
+    <Grid Background="#F8FAFC">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="NarrowState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="StatsGrid.ColumnDefinitions[2].Width" Value="0" />
+                        <Setter Target="StatsGrid.ColumnDefinitions[3].Width" Value="0" />
+                        <Setter Target="StatsGrid.RowDefinitions[1].Height" Value="Auto" />
+                        <Setter Target="CardProceso.(Grid.Row)" Value="1" />
+                        <Setter Target="CardProceso.(Grid.Column)" Value="0" />
+                        <Setter Target="CardListas.(Grid.Row)" Value="1" />
+                        <Setter Target="CardListas.(Grid.Column)" Value="1" />
+                        <Setter Target="StatsGrid.RowSpacing" Value="14" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="WideState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="1100" />
+                    </VisualState.StateTriggers>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Padding="28,24" Spacing="22">
+
+                <!-- Header -->
+                <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,0,0,4">
+                    <Border Width="48" Height="48" CornerRadius="12"
+                            Background="#E2E8F0">
+                        <Grid>
+                            <FontIcon Glyph="{x:Bind local:AppSettings.Instance.DashBrand.Glyph, Mode=OneWay}"
+                                      FontSize="24" Foreground="#0078d4"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Visibility="{x:Bind local:AppSettings.Instance.DashBrand.IconVisibility, Mode=OneWay}"/>
+                            <Image Source="{x:Bind local:AppSettings.Instance.DashBrand.ImageSource, Mode=OneWay}"
+                                   Stretch="Uniform" Margin="4"
+                                   Visibility="{x:Bind local:AppSettings.Instance.DashBrand.ImageVisibility, Mode=OneWay}"/>
+                        </Grid>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Dashboard" FontSize="28" FontWeight="Bold" Foreground="#1E293B"/>
+                        <TextBlock x:Name="DashboardSubtitle" Text="Estadísticas generales" FontSize="13" Foreground="#8899aa"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Tarjetas de estadisticas -->
+                <Grid x:Name="StatsGrid" ColumnSpacing="14">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="0"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" CornerRadius="14" Padding="20,16" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <StackPanel Spacing="6">
+                        <Border Width="38" Height="38" CornerRadius="10" HorizontalAlignment="Left" Background="#F1F5F9">
+                            <FontIcon Glyph="&#xE7C3;" FontSize="20" Foreground="#0078d4" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="OrdenHoyText" Text="0" FontSize="30" FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="Ordenes en Turno" FontSize="12" Foreground="#64748B"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" CornerRadius="14" Padding="20,16" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <StackPanel Spacing="6">
+                        <Border Width="38" Height="38" CornerRadius="10" HorizontalAlignment="Left" Background="#F1F5F9">
+                            <FontIcon Glyph="&#xE8EC;" FontSize="20" Foreground="#107c10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="IngresosHoyText" Text="$0" FontSize="30" FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="Ingresos en Turno" FontSize="12" Foreground="#64748B"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="CardProceso" Grid.Column="2" CornerRadius="14" Padding="20,16" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <StackPanel Spacing="6">
+                        <Border Width="38" Height="38" CornerRadius="10" HorizontalAlignment="Left" Background="#F1F5F9">
+                            <FontIcon Glyph="&#xE9F5;" FontSize="20" Foreground="#ca5010" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="EnProcesoText" Text="0" FontSize="30" FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="En Proceso" FontSize="12" Foreground="#64748B"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="CardListas" Grid.Column="3" CornerRadius="14" Padding="20,16" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <StackPanel Spacing="6">
+                        <Border Width="38" Height="38" CornerRadius="10" HorizontalAlignment="Left" Background="#F1F5F9">
+                            <FontIcon Glyph="&#xE930;" FontSize="20" Foreground="#e94560" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="ListasText" Text="0" FontSize="30" FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="Listas p/Entregar" FontSize="12" Foreground="#64748B"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Buscador Universal -->
+            <Border CornerRadius="12" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" Padding="16,12">
+                <Grid ColumnSpacing="14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <FontIcon Glyph="&#xE721;" FontSize="16" Foreground="#64748B"/>
+                        <Rectangle Width="1" Height="16" Fill="#E2E8F0"/>
+                        <FontIcon Glyph="&#xE968;" FontSize="16" Foreground="#64748B"/>
+                    </StackPanel>
+                    <TextBox x:Name="UniversalBusquedaBox" Grid.Column="1"
+                             PlaceholderText="Buscar productos, clientes, ordenes..."
+                             FontSize="14" Foreground="#0F172A" Background="Transparent" BorderThickness="0"
+                             VerticalAlignment="Center" TextChanged="UniversalBusquedaBox_TextChanged"/>
+                    <Button Grid.Column="2" x:Name="UniversalLimpiarBtn" Click="UniversalLimpiar_Click"
+                            Height="32" Padding="12,0" CornerRadius="8" Background="#F1F5F9"
+                            BorderBrush="#E2E8F0" BorderThickness="1" Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="&#xE711;" FontSize="11" Foreground="#64748B"/>
+                            <TextBlock Text="Limpiar" FontSize="12" Foreground="#64748B" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Resultados de Búsqueda (Ocultos por defecto) -->
+            <StackPanel x:Name="SearchResultsPanel" Visibility="Collapsed" Spacing="16">
+                <TextBlock Text="Resultados de Búsqueda" FontSize="17" FontWeight="SemiBold" Foreground="#0F172A"/>
+                <Border CornerRadius="14" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" Padding="4,0">
+                    <ListView x:Name="SearchResultsList" SelectionMode="None"
+                               ItemTemplateSelector="{StaticResource MySearchSelector}">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                    </ListView>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="RecentOrdersPanel" Spacing="16">
+                <TextBlock Text="Ordenes Recientes" FontSize="17" FontWeight="SemiBold" Foreground="#0F172A"/>
+                <Border CornerRadius="14" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" Padding="4,0">
+                    <ListView x:Name="RecentOrdersList" SelectionMode="None">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="local:Orden">
+                                <Grid Padding="18,14" ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="56"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="130"/>
+                                        <ColumnDefinition Width="70"/>
+                                        <ColumnDefinition Width="96"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="{x:Bind IdDisplay}" FontSize="14" FontWeight="Bold" Foreground="#0078d4" VerticalAlignment="Center"/>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind NombreCliente}" FontSize="13" FontWeight="SemiBold" Foreground="#1E293B"/>
+                                        <TextBlock Text="{x:Bind ResumenItems}" FontSize="11" Foreground="#475569" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Column="2" Text="{x:Bind FechaDisplay}" FontSize="12" Foreground="#475569" VerticalAlignment="Center"/>
+
+                                    <TextBlock Grid.Column="3" Text="{x:Bind TotalDisplay}" FontSize="14" FontWeight="SemiBold" Foreground="#1E293B" VerticalAlignment="Center"/>
+
+                                    <Border Grid.Column="4" Background="{x:Bind EstadoBrush}" CornerRadius="12" Padding="10,4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind EstadoDisplay}" FontSize="11" Foreground="#1E293B"/>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Border>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+    </Grid>
+</Page>
+

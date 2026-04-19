@@ -1,0 +1,35 @@
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Bb]in/
+[Oo]bj/
+[Gg]enerated\ [Ff]iles/
+AppPackages/
+BundleArtifacts/
+ARM/
+ARM64/
+x64/
+x86/
+
+## Security - Certificates
+*.pfx
+
+## Database
+*.db
+*.sqlite
+*.sqlite3
+
+## System / Temp files
+$RECYCLE.BIN/
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+## Tooling
+.claude/
+.gemini/
